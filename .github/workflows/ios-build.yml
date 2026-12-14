@@ -1,0 +1,24 @@
+name: Noor iOS Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-26
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Noor for iOS Simulator
+        run: xcodebuild -project Noor.xcodeproj -scheme Noor -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
