@@ -1,0 +1,38 @@
+name: Noor
+
+options:
+  bundleIdPrefix: com.eesa971
+  deploymentTarget:
+    iOS: "18.0"
+
+targets:
+  Noor:
+    type: application
+    platform: iOS
+    sources:
+      - path: Noor
+      - path: Shared/PrayerActivityAttributes.swift
+    dependencies:
+      - target: NoorWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eesa971.noor
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+
+  NoorWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NoorWidgets
+      - path: Shared/PrayerActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eesa971.noor.widgets
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
