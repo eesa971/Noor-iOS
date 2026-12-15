@@ -1,7 +1,7 @@
 
 workflows:
   noor-ios:
-    name: Noor iOS Build
+    name: Noor iPhone Build
     max_build_duration: 120
     instance_type: mac_mini_m2
 
@@ -15,15 +15,23 @@ workflows:
       - name: Generate Xcode project
         script: xcodegen generate
 
-      - name: Build Noor for iOS Simulator
+      - name: Build unsigned iPhone app
         script: |
           xcodebuild \
             -project Noor.xcodeproj \
             -scheme Noor \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Noor.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            archive
+
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p build/Payload
+          cp -R build/Noor.xcarchive/Products/Applications/Noor.app build/Payload/
+          cd build
+          zip -r Noor-unsigned.ipa Payload
 
     artifacts:
-      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - build/Noor-unsigned.ipa
       - /tmp/xcodebuild_logs/*.log
