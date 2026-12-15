@@ -24,7 +24,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
 
-  NoorWidgets:
+   NoorWidgets:
     type: app-extension
     platform: iOS
     sources:
@@ -32,6 +32,8 @@ targets:
       - path: Shared/PrayerActivityAttributes.swift
     settings:
       base:
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
         PRODUCT_BUNDLE_IDENTIFIER: com.eesa971.noor.widgets
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1,2"
