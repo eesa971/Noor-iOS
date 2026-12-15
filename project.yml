@@ -1,3 +1,4 @@
+
 name: Noor
 
 options:
@@ -20,6 +21,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.eesa971.noor
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
 
   NoorWidgets:
