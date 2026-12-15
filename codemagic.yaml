@@ -15,15 +15,17 @@ workflows:
       - name: Generate Xcode project
         script: xcodegen generate
 
-      - name: Build unsigned iPhone app
+      - name: Build Noor and save full log
         script: |
+          set -o pipefail
+          mkdir -p build
           xcodebuild \
             -project Noor.xcodeproj \
             -scheme Noor \
             -destination 'generic/platform=iOS' \
             -archivePath build/Noor.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
-            archive
+            archive 2>&1 | tee build/xcodebuild.log
 
       - name: Package unsigned IPA
         script: |
@@ -34,4 +36,4 @@ workflows:
 
     artifacts:
       - build/Noor-unsigned.ipa
-      - /tmp/xcodebuild_logs/*.log
+      - build/xcodebuild.log
