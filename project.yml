@@ -24,7 +24,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSSupportsLiveActivities: YES
 
-   NoorWidgets:
+  NoorWidgets:
     type: app-extension
     platform: iOS
     sources:
